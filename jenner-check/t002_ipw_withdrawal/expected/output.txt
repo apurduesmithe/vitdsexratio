@@ -1,0 +1,157 @@
+                                                   The Jenner System              10:45 Tuesday, December 15, 2026     1
+
+                                                 The LOGISTIC Procedure
+                                                   Model Information             
+
+                                      Data Set                   WORK.VITD_IMP   
+                                      Response Variable          lost            
+                                      Number of Response Levels  2               
+                                      Model                      binary logit    
+                                      Optimization Technique     Fisher's scoring
+
+                                         Number of Observations Read        80
+                                         Number of Observations Used        80
+
+                                                    Response Profile            
+                                            Probability modeled is lost='1'     
+
+                                        Ordered Value  lost      Total Frequency
+                                        -------------  --------  ---------------
+                                                    1  1                      66
+                                                    2  0                      14
+
+                                               Model Convergence Status           
+
+                                     Convergence criterion (GCONV=1E-8) satisfied.
+
+                                        Analysis of Maximum Likelihood Estimates                         
+
+               Parameter                        DF  Estimate  Standard Error  Wald Chi-Square  Pr > ChiSq
+               ---------------  --------  --------  --------  --------------  ---------------  ----------
+               Intercept                         1    2.6200          3.1347           0.6986      0.4033
+               vitdngml                          1  -0.00537          0.0390           0.0190      0.8905
+               age                               1   -0.0282          0.0687           0.1684      0.6815
+               bmi                               1   0.00185          0.0769           0.0006      0.9808
+               loss_num2                         1    0.4166          1.0691           0.1518      0.6968
+               count_live_NIH   0                1    0.1842          0.4438           0.1722      0.6782
+               count_live_NIH   1                1    0.1808          0.4361           0.1718      0.6785
+               is_treatment     0                1   -0.0116          0.4492           0.0007      0.9794
+               married                           1   -0.0115          0.6750           0.0003      0.9865
+               rd_seasonfall                     1   -0.3192          0.8557           0.1391      0.7092
+               rd_seasonspring                   0         0               .                .           .
+               rd_seasonsummer                   1   -0.2903          0.8574           0.1147      0.7349
+
+                                                 Odds Ratio Estimates                       
+
+                                                                  95% Wald Confidence Limits
+                           Effect                 Point Estimate                            
+                           ---------------------  --------------  ------------  ------------
+                           vitdngml                        0.995         0.921         1.074
+                           age                             0.972         0.850         1.112
+                           bmi                             1.002         0.862         1.165
+                           loss_num2                       1.517         0.187        12.328
+                           count_live_NIH 0 vs 2           1.732         0.408         7.352
+                           count_live_NIH 1 vs 2           1.726         0.418         7.132
+                           is_treatment 0 vs 1             0.977         0.168         5.684
+                           married                         0.989         0.263         3.712
+                           rd_seasonfall                   0.727         0.136         3.889
+                           rd_seasonspring                 1.000         1.000         1.000
+                           rd_seasonsummer                 0.748         0.139         4.016
+
+
+                                                   The Jenner System              10:45 Tuesday, December 15, 2026     2
+
+                                                 The LOGISTIC Procedure
+                                                   Model Information             
+
+                                      Data Set                   WORK.VITD_IMP   
+                                      Response Variable          lost            
+                                      Number of Response Levels  2               
+                                      Model                      binary logit    
+                                      Optimization Technique     Fisher's scoring
+
+                                         Number of Observations Read        80
+                                         Number of Observations Used        80
+
+                                                    Response Profile            
+                                            Probability modeled is lost='1'     
+
+                                        Ordered Value  lost      Total Frequency
+                                        -------------  --------  ---------------
+                                                    1  1                      66
+                                                    2  0                      14
+
+                                               Model Convergence Status           
+
+                                     Convergence criterion (GCONV=1E-8) satisfied.
+
+                                        Analysis of Maximum Likelihood Estimates                 
+
+                       Parameter        DF  Estimate  Standard Error  Wald Chi-Square  Pr > ChiSq
+                       ---------  --------  --------  --------------  ---------------  ----------
+                       Intercept         1    1.5506          0.2942          27.7703      <.0001
+
+
+                                                   The Jenner System              10:45 Tuesday, December 15, 2026     3
+
+                                                The UNIVARIATE Procedure
+                                                    Variable:  sw_z
+
+                                                        Moments
+
+                            N                          80    Sum Weights                 80
+                            Mean                1.0004624    Sum Observations    80.0369921
+                            Std Deviation      0.15232878    Variance            0.02320406
+                            Skewness           1.81399052    Kurtosis              7.244716
+                            Uncorrected SS     81.9071218    Corrected SS        1.83312054
+                            Coeff Variation    15.2258376    Std Error Mean      0.01703088
+
+
+                                               Basic Statistical Measures
+ 
+                                     Location                    Variability
+
+                                 Mean     1.000462     Std Deviation            0.15233
+                                 Median   0.976167     Variance                 0.02320
+                                 Mode      .           Range                    1.00855
+                                                       Interquartile Range      0.10123
+
+
+                                               Tests for Location: Mu0=0
+ 
+                                    Test           -Statistic-    -----p Value------
+
+                                    Student's t    t  58.74404    Pr > |t|    <.0001
+                                    Sign           M        40    Pr >= |M|   <.0001
+                                    Signed Rank    S      1620    Pr >= |S|   <.0001
+
+
+                                                Quantiles (Definition 5)
+ 
+                                                Level          Quantile
+
+                                                100% Max       1.686739
+                                                99%            1.686739
+                                                95%            1.268219
+                                                90%            1.140288
+                                                75% Q3         1.039852
+                                                50% Median     0.976167
+                                                25% Q1         0.938627
+                                                10%            0.889082
+                                                5%             0.771852
+                                                1%             0.678189
+                                                0% Min         0.678189
+
+
+                                                  Extreme Observations
+ 
+                                      ------Lowest------        -----Highest-----
+ 
+                                          Value      Obs           Value      Obs
+
+                                       0.678189       11         1.20728       38
+                                       0.684663       74         1.32916       33
+                                       0.691607       44         1.36527       52
+                                       0.756739       41         1.58261       30
+                                       0.786965       19         1.68674       55
+

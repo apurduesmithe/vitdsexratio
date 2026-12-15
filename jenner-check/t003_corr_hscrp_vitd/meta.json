@@ -1,0 +1,7 @@
+{
+  "bundle": "t003_corr_hscrp_vitd",
+  "source_file": "VitD_SR 10.25.20.sas",
+  "source_blob_sha": "6b0a3380ad7311e6bc110691c07056e3c678b2a2",
+  "source_commit": "493ec3df277c0ca7dcb1eefe052d41d8bb74e35c",
+  "notes": "Spearman correlation of hsCRP and 25(OH)D with Fisher z (PROC CORR) on an 80-row mock eager.ncomms with the two columns used; libname EAGER pointed at the working directory."
+}

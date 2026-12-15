@@ -1,0 +1,18 @@
+{
+  "_captured_at": "2026-12-15T10:45:30.638780Z",
+  "_captured_run_id": "r_b09fab45633d4144b3a741da0fd4a8ae",
+  "status": "ok",
+  "exit_code": 0,
+  "log_contains": [
+    "NOTE: The data set EAGER.NCOMMS has 80 observations and 2 variables.",
+    "NOTE: PROCEDURE CORR used (Total process time):"
+  ],
+  "log_does_not_contain": [
+    "ERROR:",
+    "[JENNER-ERROR"
+  ],
+  "diagnostics": {
+    "parse_warnings": [],
+    "runtime_warnings": []
+  }
+}
