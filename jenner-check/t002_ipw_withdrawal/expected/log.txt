@@ -1,0 +1,109 @@
+1          options obs=100; /* cap input rows for the captured run */
+NOTE: Option OBS changed to 100.
+2
+3          /* mock stand-in for the imputed analysis file vitd_imp (column shape only) */
+4          data vitd_imp;
+5           do study_id=1 to 80;
+6            vitdngml = 12 + mod(study_id*7,35) + study_id/10;
+7            age = 22 + mod(study_id*5,16);
+8            bmi = 19 + mod(study_id*3,14) + 0.5;
+9            loss_num2 = (mod(study_id,5)=0);
+10           count_live_NIH = mod(study_id,3);
+11           is_treatment = mod(study_id,2);
+12           married = (mod(study_id,7)>1);
+13           season_base = 1+mod(study_id,4);
+14           rd_seasonfall = (season_base=4);
+15           rd_seasonspring = (season_base=2);
+16           rd_seasonsummer = (season_base=3);
+17           lost = (mod(study_id*study_id+3*study_id,11) > 2);
+18           output;
+19          end;
+20         run;
+
+NOTE: The data set WORK.VITD_IMP has 80 observations and 13 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+21
+22         *GENERATE IP WEIGHTS FOR WITHDRAWAL;
+23         *DENOMINATOR;
+24         proc logistic data=vitd_imp descending;
+25         ods exclude ClassLevelInfo Type3 Association FitStatistics GlobalTests;
+26         class is_treatment count_live_NIH;
+27         model lost = vitdngml age bmi loss_num2 count_live_NIH is_treatment married rd_seasonfall rd_seasonspring rd_seasonsummer;
+28         output out=est_prob_dl (keep=study_id p_conf_preg_1l) p=p_CONF_PREG_1l;
+29         run;
+NOTE: The data set WORK.EST_PROB_DL has 80 observations and 2 variables.
+NOTE: PROCEDURE LOGISTIC used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+30
+31         *NUMERATOR;
+32         proc logistic data=vitd_imp descending;
+33         ods exclude ClassLevelInfo Type3 Association FitStatistics GlobalTests Oddsratios;
+34         model lost = ;
+35         output out=est_prob_nl (keep= study_id pn_conf_pregl) p=pn_conf_pregl;
+36         run;
+NOTE: The data set WORK.EST_PROB_NL has 80 observations and 2 variables.
+NOTE: PROCEDURE LOGISTIC used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+37
+38         *RATIO OF NUMERATOR AND DENOMINATOR;
+39         proc sort data=est_prob_dl; by study_id; run;
+NOTE: There were 80 observations read from the data set WORK.EST_PROB_DL.
+NOTE: The data set WORK.EST_PROB_DL has 80 observations and 2 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+40         proc sort data=est_prob_nl; by study_id; run;
+NOTE: There were 80 observations read from the data set WORK.EST_PROB_NL.
+NOTE: The data set WORK.EST_PROB_NL has 80 observations and 2 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+41         proc sort data=vitd_imp;by study_id;run;
+NOTE: There were 80 observations read from the data set WORK.VITD_IMP.
+NOTE: The data set WORK.VITD_IMP has 80 observations and 13 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+42         data vitd_imp;
+43         merge est_prob_dl est_prob_nl vitd_imp;
+44         by study_id;
+45         if lost=1 then sw_z= pn_conf_pregl/p_CONF_PREG_1l;
+46         else if lost=0 then sw_z= (1-pn_conf_pregl)/(1-p_CONF_PREG_1l);
+47         run;
+
+NOTE: There were 80 observations read from the data set WORK.EST_PROB_DL.
+NOTE: There were 80 observations read from the data set WORK.EST_PROB_NL.
+NOTE: There were 80 observations read from the data set WORK.VITD_IMP.
+NOTE: The data set WORK.VITD_IMP has 80 observations and 16 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.02 seconds
+      cpu time            0.02 seconds
+      
+
+48
+49
+50
+51         proc univariate data=vitd_imp;
+52         var sw_z;
+53         run;
+NOTE: PROCEDURE UNIVARIATE used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+

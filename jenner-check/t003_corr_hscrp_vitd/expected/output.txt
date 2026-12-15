@@ -1,0 +1,33 @@
+                                                   The Jenner System              10:45 Tuesday, December 15, 2026     1
+
+                                                   The CORR Procedure
+
+                                            2  Variables:  hscrp    vitdngml
+
+
+                                                   Simple Statistics
+
+                     Variable         N        Mean     Std Dev      Median     Minimum     Maximum
+
+                     hscrp           80     4.66250     2.85734     4.56667    -0.60000     9.73333
+                     vitdngml        80    30.05000    10.22939    29.95000    12.50000    47.90000
+
+
+                                       Spearman Correlation Coefficients, N = 80
+                                              Prob > |r| under H0: Rho=0
+
+                                                          hscrp      vitdngml
+
+                                         hscrp          1.00000      -0.20946
+                                                                       0.0622
+
+                                         vitdngml      -0.20946       1.00000
+                                                         0.0622
+
+
+                                Spearman Correlation Statistics (Fisher's z Transformation)
+
+                                                                          95% Confidence Limits
+       Variable  With Variable         N  Sample Correlation  Fisher's z       Lower      Upper  p Value for H0:Rho=0
+       --------  -------------  --------  ------------------  ----------  ----------  ---------  --------------------
+       hscrp     vitdngml             80            -0.20946    -0.21261    -0.41030    0.01075                0.0621

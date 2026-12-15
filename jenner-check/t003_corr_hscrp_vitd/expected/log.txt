@@ -1,0 +1,33 @@
+1          options obs=100; /* cap input rows for the captured run */
+NOTE: Option OBS changed to 100.
+2
+3          /* mock stand-in for eager.ncomms (hscrp and vitdngml only) */
+4          libname eager ".";
+NOTE: Libref EAGER was successfully assigned as follows:
+      Engine:        PARQUET
+      Physical Name: /tmp/work/r_b09fab45633d4144b3a741da0fd4a8ae
+5          data eager.ncomms;
+6           do i=1 to 80;
+7            vitdngml = 12 + mod(i*7,35) + i/10;
+8            hscrp = 0.4 + mod(i*13,29)/3 - mod(i,5)/4;
+9            output;
+10          end;
+11          drop i;
+12         run;
+
+NOTE: The data set EAGER.NCOMMS has 80 observations and 2 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+13
+14         *CORRELATION COEFFICIENT BETWEEN HSCRP AND VITD - REVIEWER #1 REQUEST;
+15         proc corr spearman fisher(biasadj=no) data=eager.ncomms;
+16         var hscrp vitdngml;
+17         run;
+NOTE: PROCEDURE CORR used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+

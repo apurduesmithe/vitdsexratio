@@ -1,0 +1,117 @@
+1          options obs=100; /* cap input rows for the captured run */
+NOTE: Option OBS changed to 100.
+2
+3          /* mock stand-in for eager.t1 (column shape only) */
+4          libname eager ".";
+NOTE: Libref EAGER was successfully assigned as follows:
+      Engine:        PARQUET
+      Physical Name: /tmp/work/r_209f67bd63a14fdb8016f89d5d8c7102
+5          data eager.t1;
+6           do i=1 to 60;
+7            vitDngmL = 12 + mod(i*7,35) + i/10;
+8            vd30 = (vitDngmL>=30);
+9            age = 22 + mod(i*5,16);
+10           bmi = 19 + mod(i*3,14) + 0.5;
+11           waist_hip_ratio = 0.70 + mod(i*11,25)/100;
+12           white = (mod(i,7)>0);
+13           education = 1+mod(i,3);
+14           rd_season = 1+mod(i,4);
+15           take_vitamins = 1+mod(i*2,3);
+16           smoke = (mod(i,9)=0);
+17           income = 1+mod(i,5);
+18           employed = (mod(i,4)>0);
+19           eligibility_cr = 1+mod(i,2);
+20           time_last_loss1 = 1+mod(i,3);
+21           preg_no_loss = (mod(i,5)=0);
+22           loss_num = mod(i,3);
+23           count_live_NIH = mod(i,3);
+24           alcohol_intensity = 1+mod(i,3);
+25           exercise = 1+mod(i,3);
+26           is_treatment = mod(i,2);
+27           site = 1+mod(i,4);
+28           output;
+29          end;
+30          drop i;
+31         run;
+
+NOTE: The data set EAGER.T1 has 60 observations and 21 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+32
+33         title 'TABLE 1: EAGER BASELINE CHARACTERISTICS ACCORDING TO BASELINE 25(OH)D DEFICIENCY/SUFFICIENCY';
+34         proc sort data=eager.t1; by vd30; run;
+NOTE: There were 60 observations read from the data set EAGER.T1.
+NOTE: The data set EAGER.T1 has 60 observations and 21 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+35         proc univariate data=eager.t1;
+36         var vitDngmL;
+37         run;
+NOTE: PROCEDURE UNIVARIATE used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+38
+39         proc means data=eager.t1 n min max;
+40         var vitDngmL;
+41         by vd30;
+42         run;
+NOTE: PROCEDURE MEANS used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+43         proc freq data=eager.t1;
+44         tables (white education rd_season take_vitamins smoke income employed eligibility_cr
+45         time_last_loss1 preg_no_loss loss_num count_live_NIH alcohol_intensity exercise is_treatment site)*vd30/chisq;
+46         run;
+NOTE: PROCEDURE FREQ used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+47
+48         proc means data=eager.t1;
+49         var age bmi waist_hip_ratio;
+50         by vd30;
+51         run;
+NOTE: PROCEDURE MEANS used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+52
+53         proc means data=eager.t1;
+54         var age bmi waist_hip_ratio;
+55         run;
+NOTE: PROCEDURE MEANS used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+56
+57         proc glm data=eager.t1; class vd30; model age=vd30; run; quit;
+NOTE: PROCEDURE GLM used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+58         proc glm data=eager.t1; class vd30; model bmi=vd30; run; quit;
+NOTE: PROCEDURE GLM used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+59         proc glm data=eager.t1; class vd30; model waist_hip_ratio=vd30; run; quit;
+NOTE: PROCEDURE GLM used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
